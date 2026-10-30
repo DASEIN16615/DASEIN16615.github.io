@@ -63,47 +63,68 @@ import Layout from '../layouts/Layout.astro';
         </div>
       </section>
 
-      <!-- 2. 专业技能矩阵 -->
+      <!-- 2. 专业技能矩阵 (清晰区分个人独立能力与借助 Agent 协同能力) -->
       <section>
         <h2 class="text-base md:text-lg font-bold uppercase tracking-widest text-scholar-gold dark:text-scholar-goldDark font-mono mb-4 flex items-center gap-2">
           <span>02. 核心技术栈与工程能力 / Skills</span>
           <span class="flex-1 h-px bg-scholar-gold/20"></span>
         </h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
-          <div class="p-4 rounded-xl border border-zinc-200/60 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-900/30">
-            <div class="font-bold text-zinc-800 dark:text-zinc-200 font-mono mb-1.5 text-sm md:text-base text-scholar-gold dark:text-scholar-goldDark">
-              ■ 系统与底层语言 (C / C++)
-            </div>
-            <p class="text-zinc-600 dark:text-zinc-400 leading-relaxed">
-              掌握 C/C++ 语法与指针内存操作；能独立手写链表、二叉树、图遍历等常见数据结构；熟悉 Linux 基础开发环境，重视边界用例与内存泄漏防范。
-            </p>
-          </div>
 
-          <div class="p-4 rounded-xl border border-zinc-200/60 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-900/30">
-            <div class="font-bold text-zinc-800 dark:text-zinc-200 font-mono mb-1.5 text-sm md:text-base text-scholar-gold dark:text-scholar-goldDark">
-              ■ AI-Native 与自主智能体 (Agents)
-            </div>
-            <p class="text-zinc-600 dark:text-zinc-400 leading-relaxed">
-              熟练利用大模型进行日常辅助编程与代码重构（Vibe Coding）；了解 Agent 工作流、上下文管理与 Prompt 调试，具备自定义自动化脚本配置经验。
-            </p>
+        <!-- 子分区 A：个人独立专业底盘 -->
+        <div class="mb-5">
+          <div class="flex items-center gap-2 mb-2.5">
+            <span class="text-xs font-mono font-bold uppercase tracking-wider text-scholar-gold dark:text-scholar-goldDark bg-scholar-gold/10 px-2 py-0.5 rounded">
+              Part A · 个人独立专业底盘
+            </span>
+            <span class="text-xs font-mono text-zinc-400">（脱离 AI 的纯手写编码、理论推导与外文研读）</span>
           </div>
-
-          <div class="p-4 rounded-xl border border-zinc-200/60 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-900/30">
-            <div class="font-bold text-zinc-800 dark:text-zinc-200 font-mono mb-1.5 text-sm md:text-base text-scholar-gold dark:text-scholar-goldDark">
-              ■ 自动化脚本与数据处理 (Python)
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-sm">
+            <div class="p-4 rounded-xl border border-zinc-200/60 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-900/30">
+              <div class="font-bold text-zinc-800 dark:text-zinc-200 font-mono mb-1.5 text-sm md:text-base text-scholar-gold dark:text-scholar-goldDark">
+                ■ 系统底层语言与数据结构 (C / C++)
+              </div>
+              <p class="text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                掌握 C/C++ 语法与指针内存操作；纯手写实现链表、二叉树、图遍历等基础数据结构与算法；在 PTA 平台独立调试极端边界测试用例，严格防范指针越界与内存泄漏；熟悉 Linux 常用命令行与基础开发环境。
+              </p>
             </div>
-            <p class="text-zinc-600 dark:text-zinc-400 leading-relaxed">
-              熟练使用 Python 进行网络请求、数据清洗与时序处理；利用 GitHub Actions 实现无服务器定时自动化流水线，完成早报抓取与邮件推送。
-            </p>
+
+            <div class="p-4 rounded-xl border border-zinc-200/60 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-900/30">
+              <div class="font-bold text-zinc-800 dark:text-zinc-200 font-mono mb-1.5 text-sm md:text-base text-scholar-gold dark:text-scholar-goldDark">
+                ■ 数理推导与一手外刊研读
+              </div>
+              <p class="text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                具备扎实的微积分与线性代数基础，真题驱动备战全国大学生数学竞赛（CMC）；掌握算法时空复杂度分析；长期坚持《经济学人》等优质外刊精读习惯，具备独立研读英文一手技术文档与原版教材的能力。
+              </p>
+            </div>
           </div>
+        </div>
 
-          <div class="p-4 rounded-xl border border-zinc-200/60 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-900/30">
-            <div class="font-bold text-zinc-800 dark:text-zinc-200 font-mono mb-1.5 text-sm md:text-base text-scholar-gold dark:text-scholar-goldDark">
-              ■ 数理思维与工程工具链
+        <!-- 子分区 B：AI 协同与工程交付 -->
+        <div>
+          <div class="flex items-center gap-2 mb-2.5">
+            <span class="text-xs font-mono font-bold uppercase tracking-wider text-scholar-gold dark:text-scholar-goldDark bg-scholar-gold/10 px-2 py-0.5 rounded">
+              Part B · AI 协同与工程交付
+            </span>
+            <span class="text-xs font-mono text-zinc-400">（由个人定义架构标准与业务约束，借助 Agent 协同实现与代码把关）</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-sm">
+            <div class="p-4 rounded-xl border border-zinc-200/60 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-900/30">
+              <div class="font-bold text-zinc-800 dark:text-zinc-200 font-mono mb-1.5 text-sm md:text-base text-scholar-gold dark:text-scholar-goldDark">
+                ■ 自动化脚本与数据流 (Python · 借助 Agent 落地)
+              </div>
+              <p class="text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                由个人拆解业务输入输出（如宽基历史估值分位、均线止盈判断、双语材料切片），借助 Agent 协同编写 Python 脚本与正则清洗，利用 GitHub Actions 实现零成本定时自动化流水线与邮件推送。
+              </p>
             </div>
-            <p class="text-zinc-600 dark:text-zinc-400 leading-relaxed">
-              具备扎实的微积分与线性代数基础；熟练掌握 Git 版本控制、Astro/Tailwind 现代化静态站搭建；坚持《经济学人》等外刊日常精读习惯。
-            </p>
+
+            <div class="p-4 rounded-xl border border-zinc-200/60 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-900/30">
+              <div class="font-bold text-zinc-800 dark:text-zinc-200 font-mono mb-1.5 text-sm md:text-base text-scholar-gold dark:text-scholar-goldDark">
+                ■ 智能体编排与前端交付 (Agents / Astro / Git · 借助 Agent 落地)
+              </div>
+              <p class="text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                熟练运用 Hermes / Antigravity 等 Agent 工具链，掌握多 Agent 记忆治理与 Prompt 调试；由个人主导视觉与信息架构，借助 Agent 协同完成 Astro 静态站搭建与 Git 版本控制；具备代码走查意识，严防 Vibe Coding 盲区。
+              </p>
+            </div>
           </div>
         </div>
       </section>
@@ -121,7 +142,7 @@ import Layout from '../layouts/Layout.astro';
               <div class="font-bold text-base md:text-lg text-ink dark:text-ink-dark">
                 Morning Intelligence Briefing (晨间行情与早报自动化推送工具)
               </div>
-              <div class="text-xs md:text-sm font-mono text-zinc-500">2026.03 — 至今 · 独立设计与开发</div>
+              <div class="text-xs md:text-sm font-mono text-zinc-500">2026.03 — 至今 · 个人业务设计 · 借助 Agent 协同实现</div>
             </div>
             <div class="text-xs md:text-sm font-mono text-scholar-gold dark:text-scholar-goldDark mb-2">
               Python · GitHub Actions · 定时流水线 · 邮件推送
@@ -140,7 +161,7 @@ import Layout from '../layouts/Layout.astro';
               <div class="font-bold text-base md:text-lg text-ink dark:text-ink-dark">
                 Lean Quant Lab (低频量化与定投回测练习)
               </div>
-              <div class="text-xs md:text-sm font-mono text-zinc-500">2026.07 — 至今 · 个人主导研发</div>
+              <div class="text-xs md:text-sm font-mono text-zinc-500">2026.07 — 至今 · 个人策略设计 · 借助 Agent 辅助回测</div>
             </div>
             <div class="text-xs md:text-sm font-mono text-scholar-gold dark:text-scholar-goldDark mb-2">
               Python · 数据处理 · 历史回测 · 投资纪律
@@ -157,7 +178,7 @@ import Layout from '../layouts/Layout.astro';
               <div class="font-bold text-base md:text-lg text-ink dark:text-ink-dark">
                 Data Structures & Algorithms (C++ 数据结构与算法练习)
               </div>
-              <div class="text-xs md:text-sm font-mono text-zinc-500">2026.03 — 至今 · 开源实践</div>
+              <div class="text-xs md:text-sm font-mono text-zinc-500">2026.03 — 至今 · 个人纯手写练习与代码归档</div>
             </div>
             <div class="text-xs md:text-sm font-mono text-scholar-gold dark:text-scholar-goldDark mb-2">
               C++ · 基础数据结构 · 算法练习
