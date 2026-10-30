@@ -3,7 +3,7 @@ export interface ReadingItem {
   title: string;
   originalTitle?: string;
   author: string;
-  category: 'Fiction' | 'Systems' | 'OpenCourses';
+  category: 'Fiction' | 'Systems' | 'Society' | 'OpenCourses';
   status: 'Finished' | 'Reading' | 'Partial' | 'Syllabus';
   statusText: string;
   tag?: string;
@@ -14,10 +14,24 @@ export const readingCategories = [
   { id: 'all', label: '全部书目' },
   { id: 'Fiction', label: '文学与世界观沉淀' },
   { id: 'Systems', label: '计算机底层与经典' },
+  { id: 'Society', label: '社会机制与经济观察' },
   { id: 'OpenCourses', label: '公开课索引与通识' },
 ] as const;
 
 export const readingList: ReadingItem[] = [
+  // ================= 社会机制与经济观察 =================
+  {
+    id: 'learning-from-japan',
+    title: '以日为鉴：衰退时代生存指南',
+    originalTitle: 'Boden / 研究型读书笔记与机制母节点',
+    author: '分析师 Boden',
+    category: 'Society',
+    status: 'Reading',
+    statusText: '核心机制精读完成 / 两万字母节点归档',
+    tag: '社会机制',
+    notes: '全书 11 章精读笔记。系统拆解日本长期停滞案例中的资产负债表衰退、产品架构理论与劳动力市场二元结构，建立五层跨国机制迁移检验框架，作为观察现实经济演进的机制案例库。',
+  },
+
   // ================= 计算机系统与专业硬书 =================
   {
     id: 'csapp',
