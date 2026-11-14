@@ -150,7 +150,7 @@ import Layout from '../layouts/Layout.astro';
             <ul class="text-sm md:text-base text-zinc-600 dark:text-zinc-300 space-y-2 list-disc list-inside">
               <li><strong>深层调用链定位：</strong>在 260k+ Star 知名开源项目中定位 Windows 平台下 <code>hermes update</code> 更新必崩的死循环缺陷，逆向追踪从 <code>update_cmd_windows.py</code> 到 <code>gateway/status.py</code> 的调用链。</li>
               <li><strong>底层参数取证：</strong>利用 <code>psutil</code> 捕获真实进程命令行参数，揭示通过 Windows shim 引导时采用 <code>python -I -c</code> 内联模式导致 <code>looks_like_gateway_runtime_command_line</code> 规则失效且未写入 PID 文件的双层漏洞。</li>
-              <li><strong>社区成果采纳：</strong>撰写严谨的英文根因报告并提交 <strong>Issue #124893</strong>，提供状态机原子性与参数匹配修复方案，获得维护团队采纳合入。</li>
+              <li><strong>社区成果采纳：</strong>撰写严谨的英文根因报告并提交 <strong>Issue #124893</strong>，排障结论与修复思路被官方维护者采纳，直接推动上游 3 项修复补丁合入主干。</li>
             </ul>
           </div>
 

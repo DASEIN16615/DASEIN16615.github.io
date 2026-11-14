@@ -1,6 +1,6 @@
 ---
 title: "从一次开源 Agent 升级崩溃说起：Windows 进程启动链、Shim 引导与守护进程锁状态机排查"
-pubDate: 2026-10-01
+pubDate: 2026-11-14
 description: "深入剖析在 Windows 平台下排查开源 Agent 网关更新中断的完整过程：追踪源码调用链、利用 psutil 分析底层进程命令行、揭示 .lock 与 .pid 状态机不一致及 shim 引导机制的深层隐患。"
 category: "系统工程"
 tags: ["操作系统", "开源贡献", "Windows", "守护进程", "Python", "系统底层"]
@@ -9,7 +9,7 @@ draft: false
 
 > **前言**：很多人在谈到 AI Agent 时，往往把注意力放在 Prompt 调试、上下文编排或大模型能力上。但当一个 Agent 系统真正作为常驻守护进程（Daemon / Gateway）运行在宿主操作系统上时，它首先面对的不是智能问题，而是最朴素、最严酷的**操作系统系统级工程约束**——进程生命周期、命令行参数传递、文件锁原子性与跨平台行为差异。
 > 
-> 本文记录我在使用拥有 260k+ Star 的知名开源项目 `NousResearch/hermes-agent` 时，排查 Windows 平台下 `hermes update` 更新必崩问题的完整过程。该问题最终以完整复盘报告的形式提交为官方 **Issue #124893**，并被维护团队合入修复。
+> 本文记录我在使用拥有 260k+ Star 的知名开源项目 `NousResearch/hermes-agent` 时，排查 Windows 平台下 `hermes update` 更新必崩问题的完整过程。该问题最终以完整复盘报告的形式提交为官方 **Issue #124893**，分析结论与修复建议被官方维护者采纳，直接推动了上游主干合入相关修复补丁。
 
 ---
 
@@ -170,7 +170,7 @@ def looks_like_gateway_runtime_command_line(cmdline: list[str]) -> bool:
 
 我将排查出来的完整调用栈、`psutil` 捕获的参数证据、Root Cause 分析以及临时 Workaround 整理成了一篇结构严谨的英文报告，提交至 `NousResearch/hermes-agent` 的官方仓库（**Issue #124893**）。
 
-该 Issue 提交后，维护团队迅速确认了该逻辑分支在 Windows 环境下的缺陷，并在后续版本中针对网关引导与进程校验机制进行了全局规范化修复。
+该 Issue 提交后，维护团队迅速确认了该逻辑分支在 Windows 环境下的缺陷，维护者根据提报的根因分析编写了对应的修复提交（如针对 store-launcher shim cmdline 的识别），直接合入了主干。
 
 ---
 

@@ -3,7 +3,7 @@ export interface Project {
   title: string;
   subtitle: string;
   description: string;
-  category: 'Quant' | 'Agent' | 'Systems' | 'Algorithms';
+  category: 'Pipeline' | 'Agent' | 'Systems' | 'Algorithms' | 'Quant';
   tags: string[];
   github?: string;
   demo?: string;
@@ -19,7 +19,7 @@ export const projects: Project[] = [
     id: 'hermes-agent-windows-debugging',
     title: 'NousResearch/hermes-agent 开源贡献与排障',
     subtitle: 'Windows 守护进程启动链、Shim 命令行解析与锁状态机排查',
-    description: '在 260k+ Star 知名开源 Agent 项目中排查 Windows 平台下更新中断的深层 Bug。利用 psutil 抓取 Windows 实时进程命令行，定位了通过 shim 启动时只写 lock 未写 pid 以及内联命令无法被运行时校验识别的双层漏洞，提交 Issue #124893 并被官方采纳合入。',
+    description: '在 260k+ Star 知名开源 Agent 项目中排查 Windows 平台下更新中断的深层 Bug。利用 psutil 抓取 Windows 实时进程命令行，定位了通过 shim 启动时只写 lock 未写 pid 以及内联命令无法被运行时校验识别的双层漏洞，提交深度根因诊断 Issue #124893，排障结论与修复思路被官方维护者采纳，直接推动上游 3 项修复补丁（fix commits）合入主干。',
     category: 'Systems',
     tags: ['Python', '系统底层', 'Windows 进程', '开源贡献', '守护进程'],
     github: 'https://github.com/NousResearch/hermes-agent',
@@ -30,7 +30,7 @@ export const projects: Project[] = [
       '源码定位：深入追踪 update_cmd_windows.py 到 gateway/status.py 的调用链',
       '现场取证：利用 psutil 抓取实时进程参数，指出 python -I -c 内联启动导致的校验失败',
       '漏洞分析：揭示 .lock 与 .pid 状态机不一致及 looks_like_gateway_runtime_command_line 判定缺陷',
-      '社区回馈：撰写完整英文复盘报告，提交 Issue #124893，方案被官方合入采纳',
+      '社区回馈：撰写完整英文复盘报告并提交 Issue #124893，直接推动上游 3 项修复补丁合入主干',
     ],
   },
   {
@@ -38,7 +38,7 @@ export const projects: Project[] = [
     title: 'Morning Intelligence Briefing · 晨间行情与早报自动化管道',
     subtitle: '指数估值与均线监控 · 宏观资产数据聚合 · 《经济学人》双语阅读',
     description: '每日早晨通过 GitHub Actions 定时运行的自动化信息聚合脚本。抓取宽基指数历史 PE/PB 估值分位与均线趋势，汇总 10 年期美债、黄金行情与 Hugging Face 论文摘要，提取《经济学人》精选段落并渲染为 HTML 邮件推送至个人邮箱。',
-    category: 'Quant',
+    category: 'Pipeline',
     tags: ['Python', 'GitHub Actions', '自动化管道', '估值监控', '资讯聚合'],
     github: 'https://github.com/DASEIN16615/index-take-profit-monitor',
     image: '/images/briefing-preview.jpg',
@@ -76,7 +76,7 @@ export const projects: Project[] = [
     description: '使用纯 C++ 手写实现的常见数据结构与算法练习，涵盖线性表、二叉树、平衡树、图的遍历与最短路径等。注重指针操作的严谨性与内存管理，对照理论分析时间与空间复杂度。',
     category: 'Algorithms',
     tags: ['C++', '数据结构', '算法练习', 'PTA', '底层基础'],
-    github: 'https://github.com/DASEIN16615/Data-Structures-and-Algorithm-Analysis---Code-Implementation',
+    github: 'https://github.com/DASEIN16615/cpp-dsa',
     featured: false,
     status: 'Active',
     highlights: [
