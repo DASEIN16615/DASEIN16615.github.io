@@ -10,12 +10,12 @@ const posts = allPosts
   .sort((a: CollectionEntry<'blog'>, b: CollectionEntry<'blog'>) => b.data.pubDate.getTime() - a.data.pubDate.getTime())
   .slice(0, 4);
 
-const featuredProjects = projects.filter((p) => p.featured).slice(0, 2);
+const featuredProjects = projects.filter((p) => p.featured).slice(0, 3);
 const recentMilestones = growthMilestones.slice(0, 4);
 ---
 <Layout title="此在">
   <!-- Hero 区域 -->
-  <section class="min-h-[75vh] flex flex-col justify-center items-center text-center px-6 relative overflow-hidden">
+  <section class="min-h-[72vh] flex flex-col justify-center items-center text-center px-6 relative overflow-hidden">
     <div id="halo" class="absolute w-[60vw] h-[60vw] bg-scholar-gold/10 dark:bg-scholar-goldDark/5 rounded-full blur-[120px] -z-10 pointer-events-none"></div>
 
     <div class="reveal space-y-6 max-w-2xl">
@@ -27,7 +27,7 @@ const recentMilestones = growthMilestones.slice(0, 4);
       </p>
 
       <p class="text-base md:text-lg text-zinc-600 dark:text-zinc-300 font-serif leading-relaxed px-4">
-        首都师范大学计算机系 · 记录计算机系统底层学习、AI 实践与低频量化探索
+        首都师范大学计算机系 · 记录专业基础学习、开源排障实践与个人思考
       </p>
 
       <!-- 快速导航入口胶囊 -->
@@ -35,17 +35,14 @@ const recentMilestones = growthMilestones.slice(0, 4);
         <a href="/projects" class="text-xs md:text-sm px-4 py-2 rounded-full border border-zinc-200 dark:border-zinc-800 bg-white/60 dark:bg-zinc-900/60 hover:border-scholar-gold dark:hover:border-scholar-goldDark transition-colors">
           作品集 / Projects
         </a>
-        <a href="/resume" class="text-xs md:text-sm px-4 py-2 rounded-full border border-zinc-200 dark:border-zinc-800 bg-white/60 dark:bg-zinc-900/60 hover:border-scholar-gold dark:hover:border-scholar-goldDark transition-colors">
-          简历 / Resume
+        <a href="/posts" class="text-xs md:text-sm px-4 py-2 rounded-full border border-zinc-200 dark:border-zinc-800 bg-white/60 dark:bg-zinc-900/60 hover:border-scholar-gold dark:hover:border-scholar-goldDark transition-colors">
+          随笔 / Posts
         </a>
         <a href="/growth" class="text-xs md:text-sm px-4 py-2 rounded-full border border-zinc-200 dark:border-zinc-800 bg-white/60 dark:bg-zinc-900/60 hover:border-scholar-gold dark:hover:border-scholar-goldDark transition-colors">
-          成长轴 / Growth
+          成长轨迹 / Growth
         </a>
-        <a href="/reading" class="text-xs md:text-sm px-4 py-2 rounded-full border border-zinc-200 dark:border-zinc-800 bg-white/60 dark:bg-zinc-900/60 hover:border-scholar-gold dark:hover:border-scholar-goldDark transition-colors">
-          书单 / Reading
-        </a>
-        <a href="/radar" class="text-xs md:text-sm px-4 py-2 rounded-full border border-zinc-200 dark:border-zinc-800 bg-white/60 dark:bg-zinc-900/60 hover:border-scholar-gold dark:hover:border-scholar-goldDark transition-colors">
-          技术雷达 / Radar
+        <a href="/resume" class="text-xs md:text-sm px-4 py-2 rounded-full border border-zinc-200 dark:border-zinc-800 bg-white/60 dark:bg-zinc-900/60 hover:border-scholar-gold dark:hover:border-scholar-goldDark transition-colors">
+          简历 / Resume
         </a>
       </div>
     </div>
@@ -57,11 +54,25 @@ const recentMilestones = growthMilestones.slice(0, 4);
   </div>
 
   <script is:inline>
+    // 使用 requestAnimationFrame 驱动光晕位移，避免主线程高频重绘与抖动
     const halo = document.getElementById('halo');
-    document.addEventListener('mousemove', (e) => {
-      if (!halo) return;
-      halo.style.transform = `translate(${(e.clientX - window.innerWidth / 2) * 0.15}px, ${(e.clientY - window.innerHeight / 2) * 0.15}px)`;
-    });
+    if (halo) {
+      let mouseX = 0, mouseY = 0;
+      let rafId = null;
+
+      const updateHalo = () => {
+        halo.style.transform = `translate(${(mouseX - window.innerWidth / 2) * 0.15}px, ${(mouseY - window.innerHeight / 2) * 0.15}px)`;
+        rafId = null;
+      };
+
+      document.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        if (!rafId) {
+          rafId = requestAnimationFrame(updateHalo);
+        }
+      });
+    }
   </script>
 </section>
 
@@ -72,7 +83,7 @@ const recentMilestones = growthMilestones.slice(0, 4);
     <div class="flex items-center justify-between mb-8">
       <div class="flex items-center gap-3">
         <h2 class="text-xs md:text-sm uppercase tracking-[0.35em] text-zinc-400 dark:text-zinc-500 font-mono">
-          Featured Projects / 精选项目
+          Featured Projects / 精选工程
         </h2>
         <span class="w-1.5 h-1.5 rounded-full bg-scholar-gold"></span>
       </div>
@@ -81,98 +92,105 @@ const recentMilestones = growthMilestones.slice(0, 4);
       </a>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
       {featuredProjects.map((proj) => (
-        <div class="p-6 rounded-2xl border border-zinc-200/80 dark:border-zinc-800 bg-white/40 dark:bg-zinc-900/40 backdrop-blur-sm hover:border-scholar-gold/60 transition-colors group flex flex-col justify-between">
+        <div class="p-5 rounded-2xl border border-zinc-200/80 dark:border-zinc-800 bg-white/40 dark:bg-zinc-900/40 backdrop-blur-sm hover:border-scholar-gold/60 transition-colors group flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between text-xs font-mono mb-2">
               <span class="text-scholar-gold font-semibold uppercase">{proj.category}</span>
               <span class="text-zinc-400">{proj.status}</span>
             </div>
-            <h3 class="text-xl font-serif font-bold text-ink dark:text-ink-dark group-hover:text-scholar-gold transition-colors">
+            <h3 class="text-lg font-serif font-bold text-ink dark:text-ink-dark group-hover:text-scholar-gold transition-colors">
               {proj.title}
             </h3>
-            <p class="text-xs md:text-sm text-zinc-400 font-sans mt-0.5 mb-3">{proj.subtitle}</p>
-            <p class="text-sm md:text-base text-zinc-600 dark:text-zinc-300 font-serif leading-relaxed line-clamp-3">
+            <p class="text-xs text-zinc-400 font-sans mt-0.5 mb-2.5">{proj.subtitle}</p>
+            <p class="text-xs md:text-sm text-zinc-600 dark:text-zinc-300 font-serif leading-relaxed line-clamp-3">
               {proj.description}
             </p>
           </div>
-          <div class="pt-4 mt-4 border-t border-zinc-100 dark:border-zinc-800/60 flex items-center justify-between">
-            <div class="flex gap-1.5">
-              {proj.tags.slice(0, 3).map((tag) => (
-                <span class="text-xs font-mono px-2 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-500">
+          <div class="pt-3 mt-4 border-t border-zinc-100 dark:border-zinc-800/60 flex items-center justify-between">
+            <div class="flex gap-1">
+              {proj.tags.slice(0, 2).map((tag) => (
+                <span class="text-[11px] font-mono px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-500">
                   {tag}
                 </span>
               ))}
             </div>
-            {proj.github && (
-              <a href={proj.github} target="_blank" rel="noopener noreferrer" class="text-xs md:text-sm font-mono text-zinc-700 dark:text-zinc-300 hover:text-scholar-gold transition-colors">
-                GitHub →
-              </a>
-            )}
+            <div class="flex items-center gap-3">
+              {proj.articleUrl && (
+                <a href={proj.articleUrl} class="text-xs font-mono text-scholar-gold hover:underline">
+                  文章 →
+                </a>
+              )}
+              {proj.github && (
+                <a href={proj.github} target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-zinc-700 dark:text-zinc-300 hover:text-scholar-gold transition-colors">
+                  GitHub →
+                </a>
+              )}
+            </div>
           </div>
         </div>
       ))}
     </div>
+  </section>
+
+  <!-- 双栏布局：近期进展 VS 随笔 -->
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+    <!-- 最近成长轨迹 -->
+    <section>
+      <div class="flex items-center justify-between mb-6 pb-2 border-b border-zinc-200/60 dark:border-zinc-800">
+        <h2 class="text-xs md:text-sm uppercase tracking-[0.35em] text-zinc-400 dark:text-zinc-500 font-mono">
+          Milestones / 近期进展
+        </h2>
+        <a href="/growth" class="text-xs md:text-sm text-scholar-gold dark:text-scholar-goldDark hover:underline font-mono">
+          成长轨迹 →
+        </a>
+      </div>
+      <div class="space-y-4">
+        {recentMilestones.map((m) => (
+          <div class="p-4 rounded-xl border border-zinc-200/60 dark:border-zinc-800/60 bg-white/20 dark:bg-zinc-900/20">
+            <div class="flex items-center justify-between text-xs font-mono text-zinc-400 mb-1.5">
+              <span class="text-scholar-gold font-bold">{m.date}</span>
+              {m.badge && <span class="px-2 py-0.5 rounded-full bg-scholar-gold/10 text-scholar-gold text-[11px] font-semibold">{m.badge}</span>}
+            </div>
+            <h4 class="text-base font-serif font-bold text-ink dark:text-ink-dark">{m.title}</h4>
+            <p class="text-sm text-zinc-600 dark:text-zinc-300 mt-1.5 line-clamp-2 font-serif leading-relaxed">{m.description}</p>
+          </div>
+        ))}
+      </div>
     </section>
 
-    <!-- 双栏布局：近期成长节点 VS 随笔 -->
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
-      <!-- 最近成长轨迹 -->
-      <section>
-        <div class="flex items-center justify-between mb-6 pb-2 border-b border-zinc-200/60 dark:border-zinc-800">
-          <h2 class="text-xs md:text-sm uppercase tracking-[0.35em] text-zinc-400 dark:text-zinc-500 font-mono">
-            Milestones / 近期进展
-          </h2>
-          <a href="/growth" class="text-xs md:text-sm text-scholar-gold dark:text-scholar-goldDark hover:underline font-mono">
-            成长轴 →
-          </a>
-        </div>
-        <div class="space-y-4">
-          {recentMilestones.map((m) => (
-            <div class="p-4 rounded-xl border border-zinc-200/60 dark:border-zinc-800/60 bg-white/20 dark:bg-zinc-900/20">
-              <div class="flex items-center justify-between text-xs font-mono text-zinc-400 mb-1.5">
-                <span class="text-scholar-gold font-bold">{m.date}</span>
-                {m.badge && <span class="px-2 py-0.5 rounded-full bg-scholar-gold/10 text-scholar-gold text-[11px] font-semibold">{m.badge}</span>}
-              </div>
-              <h4 class="text-base font-serif font-bold text-ink dark:text-ink-dark">{m.title}</h4>
-              <p class="text-sm text-zinc-600 dark:text-zinc-300 mt-1.5 line-clamp-2 font-serif leading-relaxed">{m.description}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <!-- 近期长文随笔 -->
-      <section>
-        <div class="flex items-center justify-between mb-6 pb-2 border-b border-zinc-200/60 dark:border-zinc-800">
-          <h2 class="text-xs md:text-sm uppercase tracking-[0.35em] text-zinc-400 dark:text-zinc-500 font-mono">
-            Writings / 近期随笔
-          </h2>
-          <a href="/posts" class="text-xs md:text-sm text-scholar-gold dark:text-scholar-goldDark hover:underline font-mono">
-            归档 →
-          </a>
-        </div>
-        <ul class="space-y-4">
-          {posts.map((post) => (
-            <li class="group">
-              <a href={`/posts/${post.id}`} class="block p-4 rounded-xl border border-zinc-200/60 dark:border-zinc-800/60 bg-white/20 dark:bg-zinc-900/20 group-hover:border-scholar-gold/50 transition-colors">
-                <time class="text-xs uppercase tracking-widest text-zinc-400 font-mono">
-                  {post.data.pubDate.toISOString().slice(0, 10)}
-                </time>
-                <h3 class="mt-1 font-serif text-lg font-bold text-ink dark:text-ink-dark group-hover:text-scholar-gold transition-colors">
-                  {post.data.title}
-                </h3>
-                {post.data.description && (
-                  <p class="mt-1.5 text-sm text-zinc-500 dark:text-zinc-400 italic line-clamp-2 leading-relaxed">{post.data.description}</p>
-                )}
-              </a>
-            </li>
-          ))}
-          {posts.length === 0 && (
-            <li class="text-sm text-zinc-400 italic py-6 text-center">尚无随笔，等待书写。</li>
-          )}
-        </ul>
-      </section>
-    </div>
+    <!-- 近期长文随笔 -->
+    <section>
+      <div class="flex items-center justify-between mb-6 pb-2 border-b border-zinc-200/60 dark:border-zinc-800">
+        <h2 class="text-xs md:text-sm uppercase tracking-[0.35em] text-zinc-400 dark:text-zinc-500 font-mono">
+          Writings / 近期随笔
+        </h2>
+        <a href="/posts" class="text-xs md:text-sm text-scholar-gold dark:text-scholar-goldDark hover:underline font-mono">
+          全部文章 →
+        </a>
+      </div>
+      <ul class="space-y-4">
+        {posts.map((post) => (
+          <li class="group">
+            <a href={`/posts/${post.id}`} class="block p-4 rounded-xl border border-zinc-200/60 dark:border-zinc-800/60 bg-white/20 dark:bg-zinc-900/20 group-hover:border-scholar-gold/50 transition-colors">
+              <time class="text-xs uppercase tracking-widest text-zinc-400 font-mono">
+                {post.data.pubDate.toISOString().slice(0, 10)}
+              </time>
+              <h3 class="mt-1 font-serif text-base md:text-lg font-bold text-ink dark:text-ink-dark group-hover:text-scholar-gold transition-colors">
+                {post.data.title}
+              </h3>
+              {post.data.description && (
+                <p class="mt-1.5 text-xs md:text-sm text-zinc-500 dark:text-zinc-400 line-clamp-2 leading-relaxed">{post.data.description}</p>
+              )}
+            </a>
+          </li>
+        ))}
+        {posts.length === 0 && (
+          <li class="text-sm text-zinc-400 italic py-6 text-center">尚无随笔，等待书写。</li>
+        )}
+      </ul>
+    </section>
   </div>
+</div>
 </Layout>

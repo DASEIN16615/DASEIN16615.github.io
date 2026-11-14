@@ -19,16 +19,10 @@
 </button>
 
 <script>
-  const apply = () => {
-    const t = localStorage.getItem('theme');
-    const sys = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    document.documentElement.classList.toggle('dark', t === 'dark' || (!t && sys));
-  };
-  apply();
-
+  // 主题初始化已由 <head> 内联脚本防闪烁执行完毕，此处仅绑定切换动作，避免重复调用 apply()
   const btn = document.getElementById('theme-toggle');
   btn?.addEventListener('click', () => {
-    document.documentElement.classList.toggle('dark');
-    localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+    const isDark = document.documentElement.classList.toggle('dark');
+    localStorage.setItem('theme', isDark ? 'dark' : 'light');
   });
 </script>

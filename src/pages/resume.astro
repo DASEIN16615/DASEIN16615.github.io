@@ -41,7 +41,7 @@ import Layout from '../layouts/Layout.astro';
           </div>
         </div>
         <p class="mt-4 text-sm md:text-base text-zinc-600 dark:text-zinc-300 print:text-zinc-700 italic">
-          首都师范大学计算机系本科在读。关注计算机底层系统基础、AI 辅助编程实践与自动化工具开发，重视代码规范与动手实现。
+          首都师范大学计算机系本科在读。关注计算机底层系统基础、开源系统排障与自动化工具开发，重视代码规范与动手实现。
         </p>
       </header>
 
@@ -136,7 +136,25 @@ import Layout from '../layouts/Layout.astro';
           <span class="flex-1 h-px bg-scholar-gold/20"></span>
         </h2>
         <div class="space-y-6">
-          <!-- 项目 1 -->
+          <!-- 项目 1：开源排障与系统贡献 -->
+          <div>
+            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between mb-1">
+              <div class="font-bold text-base md:text-lg text-ink dark:text-ink-dark">
+                NousResearch/hermes-agent (开源贡献 · 守护进程与跨平台进程排障)
+              </div>
+              <div class="text-xs md:text-sm font-mono text-zinc-500">2026.09 — 2026.10 · 独立排障与社区 Issue 贡献</div>
+            </div>
+            <div class="text-xs md:text-sm font-mono text-scholar-gold dark:text-scholar-goldDark mb-2">
+              Python · Windows 进程模型 · psutil · 守护进程状态机 · 开源协作
+            </div>
+            <ul class="text-sm md:text-base text-zinc-600 dark:text-zinc-300 space-y-2 list-disc list-inside">
+              <li><strong>深层调用链定位：</strong>在 260k+ Star 知名开源项目中定位 Windows 平台下 <code>hermes update</code> 更新必崩的死循环缺陷，逆向追踪从 <code>update_cmd_windows.py</code> 到 <code>gateway/status.py</code> 的调用链。</li>
+              <li><strong>底层参数取证：</strong>利用 <code>psutil</code> 捕获真实进程命令行参数，揭示通过 Windows shim 引导时采用 <code>python -I -c</code> 内联模式导致 <code>looks_like_gateway_runtime_command_line</code> 规则失效且未写入 PID 文件的双层漏洞。</li>
+              <li><strong>社区成果采纳：</strong>撰写严谨的英文根因报告并提交 <strong>Issue #124893</strong>，提供状态机原子性与参数匹配修复方案，获得维护团队采纳合入。</li>
+            </ul>
+          </div>
+
+          <!-- 项目 2：早报自动化管道 -->
           <div>
             <div class="flex flex-col sm:flex-row sm:items-baseline justify-between mb-1">
               <div class="font-bold text-base md:text-lg text-ink dark:text-ink-dark">
@@ -155,24 +173,7 @@ import Layout from '../layouts/Layout.astro';
             </ul>
           </div>
 
-          <!-- 项目 2 -->
-          <div>
-            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between mb-1">
-              <div class="font-bold text-base md:text-lg text-ink dark:text-ink-dark">
-                Lean Quant Lab (低频量化与定投回测练习)
-              </div>
-              <div class="text-xs md:text-sm font-mono text-zinc-500">2026.07 — 至今 · 个人策略设计 · 借助 Agent 辅助回测</div>
-            </div>
-            <div class="text-xs md:text-sm font-mono text-scholar-gold dark:text-scholar-goldDark mb-2">
-              Python · 数据处理 · 历史回测 · 投资纪律
-            </div>
-            <ul class="text-sm md:text-base text-zinc-600 dark:text-zinc-300 space-y-2 list-disc list-inside">
-              <li><strong>规则验证：</strong>编写简单 Python 回测脚本，模拟宽基指数与行业 ETF 的月度轮动与定投规则，计算基础交易费率对收益的影响。</li>
-              <li><strong>交易纪律：</strong>维护实盘交易记录（如小商品城 600415），要求买入前列明逻辑与止损线，记录反思日志。</li>
-            </ul>
-          </div>
-
-          <!-- 项目 3 -->
+          <!-- 项目 3：数据结构与算法手写 -->
           <div>
             <div class="flex flex-col sm:flex-row sm:items-baseline justify-between mb-1">
               <div class="font-bold text-base md:text-lg text-ink dark:text-ink-dark">
@@ -188,22 +189,39 @@ import Layout from '../layouts/Layout.astro';
               <li><strong>边界测试：</strong>针对 PTA 平台题目严谨调试极端边界用例，分析算法的时间与空间复杂度。</li>
             </ul>
           </div>
+
+          <!-- 项目 4：定投回测练习 -->
+          <div>
+            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between mb-1">
+              <div class="font-bold text-base md:text-lg text-ink dark:text-ink-dark">
+                Lean Quant Lab (低频定投与指数轮动规则回测练习)
+              </div>
+              <div class="text-xs md:text-sm font-mono text-zinc-500">2026.07 — 至今 · 个人策略设计 · 借助 Agent 辅助回测</div>
+            </div>
+            <div class="text-xs md:text-sm font-mono text-scholar-gold dark:text-scholar-goldDark mb-2">
+              Python · 数据处理 · 历史回测 · 投资纪律
+            </div>
+            <ul class="text-sm md:text-base text-zinc-600 dark:text-zinc-300 space-y-2 list-disc list-inside">
+              <li><strong>规则验证：</strong>编写简单 Python 回测脚本，模拟宽基指数与行业 ETF 的月度轮动与定投规则，计算基础交易费率对收益的影响。</li>
+              <li><strong>交易纪律：</strong>维护实盘交易记录（如小商品城 600415），要求买入前列明逻辑与止损线，记录反思日志。</li>
+            </ul>
+          </div>
         </div>
       </section>
 
       <!-- 4. 竞赛与学业目标 -->
       <section>
         <h2 class="text-base md:text-lg font-bold uppercase tracking-widest text-scholar-gold dark:text-scholar-goldDark font-mono mb-4 flex items-center gap-2">
-          <span>04. 竞赛经历与荣誉 / Competitions</span>
+          <span>04. 竞赛经历与学业进展 / Competitions</span>
           <span class="flex-1 h-px bg-scholar-gold/20"></span>
         </h2>
         <div class="space-y-4 text-sm md:text-base">
           <div class="flex justify-between items-baseline">
             <span class="font-bold text-base">全国大学生数学竞赛 (CMC) · 北京赛区非数学 A 类甲组</span>
-            <span class="font-mono text-xs md:text-sm text-zinc-500">2026.11 初赛在备</span>
+            <span class="font-mono text-xs md:text-sm text-zinc-500">2026.11 初赛完赛</span>
           </div>
           <p class="text-zinc-600 dark:text-zinc-400">
-            纯高等数学竞赛组别，真题驱动复习，主攻中值定理证明、多元函数微分极值、重积分与级数敛散性技巧。
+            纯高等数学竞赛组别，真题驱动系统复习，攻坚微分中值定理证明、反常积分、多元微积分极值与无穷级数敛散性证明。
           </p>
 
           <div class="flex justify-between items-baseline pt-2">
@@ -211,7 +229,7 @@ import Layout from '../layouts/Layout.astro';
             <span class="font-mono text-xs md:text-sm text-zinc-500">重点备赛中</span>
           </div>
           <p class="text-zinc-600 dark:text-zinc-400">
-            主攻动态规划、图论连通性与数论算法，建立了完备的高频考点解题思维导图。
+            主攻动态规划、图论连通性与数论算法，建立了高频考点解题思维导图与常用模板。
           </p>
         </div>
       </section>
@@ -222,7 +240,7 @@ import Layout from '../layouts/Layout.astro';
           05. 个人特质与生活自律 / Traits
         </h2>
         <p class="text-sm md:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed">
-          坚持身心一体的长期主义。长跑方面制定 2026 年底自补给连续跑完半程马拉松训练周期，将跑步作为心理与情绪调节核心工具；公路车骑行配置 Giant PCR LTD 2，具备长距离耐力储备；坚守“单主线铁律”，具备极强的独立自驱力与问题攻坚耐力。
+          坚持身心一体的长期主义。长跑方面进行 2026 年底自补给慢跑跑完半程马拉松练习，心率严守有氧区间防伤；配置 Giant PCR LTD 2 公路车，完成近 70km 长距离骑行验证；坚守“单主线铁律”，具备独立自驱力与深层问题排障耐力。
         </p>
       </section>
     </div>
