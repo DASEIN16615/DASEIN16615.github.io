@@ -40,9 +40,9 @@ export const readingList: ReadingItem[] = [
     author: 'Randal E. Bryant / David R. O\'Hallaron',
     category: 'Systems',
     status: 'Reading',
-    statusText: '全本 800 页攻坚中 (已精读至后半程)',
+    statusText: '已整理第 1–2 章笔记（配合课内汇编与数字逻辑按需查阅）',
     tag: '底层基石',
-    notes: 'CS 科班坐冷板凳的核心大部头。从信息的机器级表示、x86-64 汇编指令，一路推进到处理器体系结构、存储器层次结构、链接与虚拟内存。每章配以独立读书笔记与手写推导。',
+    notes: '目前主要完成了第 1 章计算机漫游与第 2 章信息的表示和处理精读笔记，其余章节现阶段配合校内汇编、数字逻辑课程和《一生一芯》硬件学习按需查阅。',
   },
   {
     id: 'dsa',
@@ -189,6 +189,17 @@ export const readingList: ReadingItem[] = [
   },
 
   // ================= 名校公开课与通识索引 (实事求是：标明为大纲索引与探索初探) =================
+  {
+    id: 'ysyx-riscv',
+    title: '《一生一芯》v26.07 讲义与 RISC-V 基础规范',
+    originalTitle: 'OSCC ysyx & RISC-V Unprivileged ISA Spec',
+    author: '中国科学院计算所 / RISC-V International',
+    category: 'OpenCourses',
+    status: 'Reading',
+    statusText: 'E4 阶段学习中（Verilog + Verilator 仿真）',
+    tag: '处理器入门',
+    notes: '跟随学校课题组安排从 E4 阶段切入学习，目前已整理可综合 Verilog、模块化例化、2R1W 寄存器堆与 Verilator 单拍仿真驱动笔记，准备对接后续的 DiffTest 验证环节。',
+  },
   {
     id: 'yale-death',
     title: '耶鲁大学公开课：《死亡》(Death)',

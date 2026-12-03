@@ -58,8 +58,9 @@ import Layout from '../layouts/Layout.astro';
         <div class="text-sm md:text-base text-zinc-600 dark:text-zinc-300">
           <strong>专业：</strong>计算机科学与技术 (CS) · <strong>阶段：</strong>大二在读
         </div>
-        <div class="mt-2 text-xs md:text-sm text-zinc-500 dark:text-zinc-400">
-          <strong>核心专业课程：</strong>高等数学、线性代数、计算机系统基础 (CSAPP)、数据结构与算法、图论、Linux 系统编程、汇编语言、数字逻辑。
+        <div class="mt-2 text-xs md:text-sm text-zinc-500 dark:text-zinc-400 space-y-1">
+          <div><strong>校内核心课程：</strong>高等数学、线性代数、数据结构与算法、图论、汇编语言、数字逻辑、概率论与数理统计。</div>
+          <div><strong>自主系统实践：</strong>CSAPP（前两章）、Linux 基础命令行、可综合 Verilog 与 Verilator 仿真基础（《一生一芯》E4）。</div>
         </div>
       </section>
 
@@ -190,7 +191,24 @@ import Layout from '../layouts/Layout.astro';
             </ul>
           </div>
 
-          <!-- 项目 4：定投回测练习 -->
+          <!-- 项目 4：课题组硬件仿真起步 -->
+          <div>
+            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between mb-1">
+              <div class="font-bold text-base md:text-lg text-ink dark:text-ink-dark">
+                《一生一芯》E4 硬件仿真与 DiffTest 验证学习（课题组磨合实践）
+              </div>
+              <div class="text-xs md:text-sm font-mono text-zinc-500">2026.11 — 至今 · 校内课题组本科生实践</div>
+            </div>
+            <div class="text-xs md:text-sm font-mono text-scholar-gold dark:text-scholar-goldDark mb-2">
+              Verilog HDL · Verilator · GTKWave · C++ Testbench
+            </div>
+            <ul class="text-sm md:text-base text-zinc-600 dark:text-zinc-300 space-y-2 list-disc list-inside">
+              <li><strong>硬件基础补齐：</strong>从零梳理可综合 Verilog 语法（组合与时序分离、防 Latch、阻塞与非阻塞赋值）、模块参数化例化及 RISC-V 2R1W 寄存器堆（<code>x0</code> 恒零保护）。</li>
+              <li><strong>仿真与对拍分工：</strong>整理 Verilator 离散边沿驱动与 VCD 波形导出骨架，在小组内承担后续 C++ DiffTest（RTL 与参考模拟器状态对拍）模块对接准备。</li>
+            </ul>
+          </div>
+
+          <!-- 项目 5：定投回测练习 -->
           <div>
             <div class="flex flex-col sm:flex-row sm:items-baseline justify-between mb-1">
               <div class="font-bold text-base md:text-lg text-ink dark:text-ink-dark">
@@ -240,7 +258,7 @@ import Layout from '../layouts/Layout.astro';
           05. 个人特质与生活自律 / Traits
         </h2>
         <p class="text-sm md:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed">
-          坚持身心一体的长期主义。长跑方面进行 2026 年底自补给慢跑跑完半程马拉松练习，心率严守有氧区间防伤；配置 Giant PCR LTD 2 公路车，完成近 70km 长距离骑行验证；坚守“单主线铁律”，具备独立自驱力与深层问题排障耐力。
+          长跑方面持续执行年底自补给半程马拉松练习（近期已安全跑至近 10km，记录心率与触地时间控制伤病风险）；公路车配置 Giant PCR LTD 2，完成过近 70km 长距离骑行。学习与写代码习惯单主线集中推进，优先把当期最重要的一件事打通，不靠口号和空概念凑数。
         </p>
       </section>
     </div>

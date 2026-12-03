@@ -13,7 +13,7 @@ import { projects } from '../data/projects';
         作品集<span class="text-scholar-gold dark:text-scholar-goldDark">.</span>
       </h1>
       <p class="mt-3 text-sm md:text-base text-zinc-500 dark:text-zinc-400 font-serif leading-relaxed max-w-2xl">
-        记录个人在计算机系统、AI 辅助编程与量化学习中的一些练习与自动化小工具。
+        记录个人在计算机系统、AI 辅助编程与自动化工具中的练习与工程项目。
       </p>
 
       <!-- 快速筛选分类 -->
@@ -21,14 +21,20 @@ import { projects } from '../data/projects';
         <button class="filter-btn active text-xs px-3 py-1.5 rounded-full transition-all bg-ink dark:bg-ink-dark text-paper dark:text-paper-dark" data-category="all">
           全部 ({projects.length})
         </button>
-        <button class="filter-btn text-xs px-3 py-1.5 rounded-full transition-all bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 hover:text-scholar-gold" data-category="Quant">
-          量化与投资
+        <button class="filter-btn text-xs px-3 py-1.5 rounded-full transition-all bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 hover:text-scholar-gold" data-category="Systems">
+          系统与排障
+        </button>
+        <button class="filter-btn text-xs px-3 py-1.5 rounded-full transition-all bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 hover:text-scholar-gold" data-category="Pipeline">
+          自动化管道
         </button>
         <button class="filter-btn text-xs px-3 py-1.5 rounded-full transition-all bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 hover:text-scholar-gold" data-category="Agent">
           AI-Native & 智能体
         </button>
         <button class="filter-btn text-xs px-3 py-1.5 rounded-full transition-all bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 hover:text-scholar-gold" data-category="Algorithms">
           算法与底层
+        </button>
+        <button class="filter-btn text-xs px-3 py-1.5 rounded-full transition-all bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 hover:text-scholar-gold" data-category="Quant">
+          定投回测练习
         </button>
       </div>
     </header>

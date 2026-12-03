@@ -1,7 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 ---
-<Layout title="关于" description="关于 Dasein —— 此在、计算机与长跑自律">
+<Layout title="关于" description="关于 Dasein：计算机学习、代码记录与日常锻炼">
   <article class="prose-custom py-8">
     <div class="inline-block px-3.5 py-1 mb-3 text-xs font-mono tracking-widest uppercase rounded-full bg-scholar-gold/10 text-scholar-gold dark:text-scholar-goldDark not-prose">
       About & Philosophy
@@ -10,7 +10,7 @@ import Layout from '../layouts/Layout.astro';
 
     <p>
       <strong>此在（Dasein）</strong>源自马丁·海德格尔在《存在与时间》中的核心界定：指那个<em>“在其存在中对其存在本身有所领会的特殊存在者”</em>。
-      在这个被高度碎片化信息流与算法推流不断冲刷的时代，搭建这个站点是我重构个人认知秩序、将思考与工程实体化的数字据点（Digital Clearing）。
+      搭建这个静态站，主要用来记录专业课笔记、写过的小工具、代码排障过程和生活日常，省得想法零散地丢在各个聊天框里。
     </p>
 
     <blockquote>
@@ -23,30 +23,29 @@ import Layout from '../layouts/Layout.astro';
     </p>
     <ul>
       <li>
-        <strong>计算机系统底层与基础编程：</strong> 学习 CSAPP 与 Linux 系统编程，通过纯手写实现常见数据结构与算法练习，理解程序底层的内存模型与运行机制。
+        <strong>计算机基础与硬件仿真起步：</strong> 随堂学习数据结构、汇编语言与数字逻辑，并在学校体系结构课题组里跟着《一生一芯》E4 路线学习可综合 Verilog 与 Verilator 仿真，准备负责小组内的 DiffTest 验证部分。
       </li>
       <li>
-        <strong>AI 辅助编程与工作流探索：</strong> 在大模型时代实践现代辅助编程范式，探索 Agent 任务自动化、上下文管理与个人工具链的搭建，提升日常开发与学习效率。
+        <strong>AI 辅助编程与验证边界：</strong> 在日常工具开发和形式化证明探索里使用大模型与多 Agent 协作，重点摸索怎么通过编译器检查、负对照和人工复核来卡住 AI 幻觉。
       </li>
       <li>
-        <strong>低频稳健量化与数据分析：</strong> 关注规则简单、易于解释的指数定投逻辑。编写轻量级回测与估值监控脚本，培养理性、守纪律的长期投资心态。
+        <strong>自动化信息管道与投资复盘：</strong> 维护每天定时发送宽基估值与双语阅读材料的 GitHub Actions 脚本，偶尔整理自己的实盘交割单，保持诚实复盘。
       </li>
     </ul>
 
     <h2>二、 体能锻炼与生活自律</h2>
     <p>
-      在专业学习之外，我也看重体能锻炼对情绪与精力的调节：
+      专业学习之外，我也靠有氧运动调节精力：
     </p>
     <ul>
-      <li><strong>长跑恢复：</strong> 循序渐进恢复跑步习惯，严格以防范伤病、无痛连续跑完自补给半马为目标。</li>
-      <li><strong>公路车骑行：</strong> 骑行 Giant PCR LTD 2，通过中长距离骑行锻炼心肺耐力与核心力量。</li>
-      <li><strong>日常精读：</strong> 保持《经济学人》等外刊的日常精读习惯，积累英文语感。</li>
+      <li><strong>半马跑步练习：</strong> 循序渐进执行 10 周半马计划，每周两次跑圈，优先防伤并记录心率与触地时间变化，目标年底无痛连续跑完 21km。</li>
+      <li><strong>公路车骑行：</strong> 骑行 Giant PCR LTD 2，周末抽空跑中长距离，锻炼心肺与核心耐力。</li>
+      <li><strong>外刊阅读：</strong> 保持《经济学人》精选段落的日常精读习惯，积累英文语感。</li>
     </ul>
 
-    <h2>三、 交互与做事原则</h2>
+    <h2>三、 做事习惯</h2>
     <p>
-      “单主线”是我比较认同的学习方式 —— 尽量避免精力过度分散，阶段性抓牢最核心的事情。
-      无论是写代码还是写文字，我都倾向于：<strong>先结论后细节、大白话结合具体例子、保持真诚、宁可留白也不夸张包装。</strong>
+      平时比较习惯单主线推进，尽量避免同一时间开太多坑导致精力分散。无论是写代码还是写随笔，我都尽量做到先给结论再展开，大白话配合具体例子，没弄懂的地方就老实留白，不靠宏大名词凑数。
     </p>
 
     <hr />
@@ -60,10 +59,10 @@ import Layout from '../layouts/Layout.astro';
           工程作品集 →
         </a>
         <a href="/growth" class="text-zinc-600 dark:text-zinc-400 hover:text-scholar-gold hover:underline">
-          成长轴 →
+          成长轨迹 →
         </a>
         <a href="/reading" class="text-zinc-600 dark:text-zinc-400 hover:text-scholar-gold hover:underline">
-          书单与精神底色 →
+          书单 →
         </a>
         <a href="/radar" class="text-zinc-600 dark:text-zinc-400 hover:text-scholar-gold hover:underline">
           技术雷达 →
