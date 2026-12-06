@@ -151,7 +151,7 @@ import Layout from '../layouts/Layout.astro';
             <ul class="text-sm md:text-base text-zinc-600 dark:text-zinc-300 space-y-2 list-disc list-inside">
               <li><strong>深层调用链定位：</strong>在 260k+ Star 知名开源项目中定位 Windows 平台下 <code>hermes update</code> 更新必崩的死循环缺陷，逆向追踪从 <code>update_cmd_windows.py</code> 到 <code>gateway/status.py</code> 的调用链。</li>
               <li><strong>底层参数取证：</strong>利用 <code>psutil</code> 捕获真实进程命令行参数，揭示通过 Windows shim 引导时采用 <code>python -I -c</code> 内联模式导致 <code>looks_like_gateway_runtime_command_line</code> 规则失效且未写入 PID 文件的双层漏洞。</li>
-              <li><strong>社区成果采纳：</strong>撰写严谨的英文根因报告并提交 <strong>Issue #124893</strong>，排障结论与修复思路被官方维护者采纳，直接推动上游 3 项修复补丁合入主干。</li>
+              <li><strong>社区成果采纳：</strong>撰写严谨的英文根因报告并提交 <strong>Issue #124893</strong>，排障结论被官方维护者确认并推动主干修复合入（如 #126133）。</li>
             </ul>
           </div>
 
@@ -159,18 +159,18 @@ import Layout from '../layouts/Layout.astro';
           <div>
             <div class="flex flex-col sm:flex-row sm:items-baseline justify-between mb-1">
               <div class="font-bold text-base md:text-lg text-ink dark:text-ink-dark">
-                Morning Intelligence Briefing (晨间行情与早报自动化推送工具)
+                Morning Intelligence Briefing (晨间行情与早报自动化工具 · 已归档)
               </div>
-              <div class="text-xs md:text-sm font-mono text-zinc-500">2026.03 — 至今 · 个人业务设计 · 借助 Agent 协同实现</div>
+              <div class="text-xs md:text-sm font-mono text-zinc-500">2026.03 — 2026.11 · 个人业务设计 · 借助 Agent 协同实现</div>
             </div>
             <div class="text-xs md:text-sm font-mono text-scholar-gold dark:text-scholar-goldDark mb-2">
-              Python · GitHub Actions · 定时流水线 · 邮件推送
+              Python · GitHub Actions · 定时流水线 · 单元测试
             </div>
             <ul class="text-sm md:text-base text-zinc-600 dark:text-zinc-300 space-y-2 list-disc list-inside">
               <li><strong>宽基指数监控：</strong>跟踪纳指、标普、沪深300等估值历史分位，输出定投参考，并结合均线趋势提供分批止盈提醒，辅助个人理性投资。</li>
               <li><strong>宏观与资讯聚合：</strong>抓取美债收益率、黄金及科技指数，汇总 Hugging Face 论文前沿摘要与财经要闻。</li>
-              <li><strong>双语阅读模块：</strong>自动提取《经济学人》精选段落，分块展示原文、参考译文与重点词汇语法分析，服务日常英语积累。</li>
-              <li><strong>轻量级自动化：</strong>基于 GitHub Actions 每天 09:00 CST 自动执行，纯 Python 标准库编写，零服务器成本，内置基础异常容错。</li>
+              <li><strong>双语阅读模块：</strong>内置精选双语语料轮换与词句拆解模块，分块展示原文、参考译文与重点词汇语法分析。</li>
+              <li><strong>轻量级自动化：</strong>曾基于 GitHub Actions 与 Cloudflare Worker 自动执行，纯 Python 标准库编写并配 11 项安全兜底单元测试。</li>
             </ul>
           </div>
 
@@ -178,12 +178,12 @@ import Layout from '../layouts/Layout.astro';
           <div>
             <div class="flex flex-col sm:flex-row sm:items-baseline justify-between mb-1">
               <div class="font-bold text-base md:text-lg text-ink dark:text-ink-dark">
-                Data Structures & Algorithms (C++ 数据结构与算法练习)
+                Data Structures & Algorithms (C / C++ 数据结构与算法练习)
               </div>
               <div class="text-xs md:text-sm font-mono text-zinc-500">2026.03 — 至今 · 个人纯手写练习与代码归档</div>
             </div>
             <div class="text-xs md:text-sm font-mono text-scholar-gold dark:text-scholar-goldDark mb-2">
-              C++ · 基础数据结构 · 算法练习
+              C · C++ · 基础数据结构 · 算法练习
             </div>
             <ul class="text-sm md:text-base text-zinc-600 dark:text-zinc-300 space-y-2 list-disc list-inside">
               <li><strong>手写实现：</strong>纯手写实现链表、二叉树、平衡树与图遍历等经典结构，练习指针操作与动态内存管理。</li>
